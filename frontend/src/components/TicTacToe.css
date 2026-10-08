@@ -1,0 +1,92 @@
+.tic-tac-toe {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.ttt-players {
+  display: flex;
+  gap: 28px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.ttt-player--x {
+  color: var(--color-primary);
+}
+
+.ttt-player--o {
+  color: var(--color-accent);
+}
+
+.ttt-status {
+  min-height: 1.5em;
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+.ttt-status--over {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.ttt-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.ttt-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  color: var(--color-text-primary);
+  font-size: clamp(2rem, 8vw, 2.8rem);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.15s ease;
+}
+
+.ttt-cell:hover:not(:disabled) {
+  border-color: var(--color-tech-accent);
+  box-shadow: 0 0 20px rgba(141, 255, 63, 0.2);
+}
+
+.ttt-cell:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.ttt-cell:disabled {
+  cursor: default;
+}
+
+.ttt-cell--x {
+  color: var(--color-primary);
+}
+
+.ttt-cell--o {
+  color: var(--color-accent);
+}
+
+.ttt-cell--win {
+  border-color: var(--color-tech-accent);
+  box-shadow: 0 0 24px rgba(141, 255, 63, 0.35);
+}
+
+.ttt-reset {
+  margin-top: 4px;
+}

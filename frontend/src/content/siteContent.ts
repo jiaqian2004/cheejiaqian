@@ -34,6 +34,20 @@ export interface AboutField {
   value: string
 }
 
+export interface PlayContent {
+  subtitle: string
+  /** Label shown above the board for the visitor's pieces (X). */
+  playerLabel: string
+  /** Label shown above the board for the computer's pieces (O). */
+  aiLabel: string
+  thinkingMessage: string
+  yourTurnMessage: string
+  winMessage: string
+  loseMessage: string
+  drawMessage: string
+  resetLabel: string
+}
+
 export interface SiteContent {
   name: string
   initials: string
@@ -43,6 +57,7 @@ export interface SiteContent {
   experience: ExperienceEntry[]
   skills: SkillGroup[]
   projects: ProjectEntry[]
+  play: PlayContent
   social: {
     github: string
     linkedin: string
@@ -176,6 +191,17 @@ export const siteContent: SiteContent = {
       ],
     },
   ],
+  play: {
+    subtitle: "I'm playing Tic-Tac-Toe — think you can beat me?",
+    playerLabel: 'You',
+    aiLabel: 'Me',
+    thinkingMessage: 'Thinking…',
+    yourTurnMessage: 'Your move',
+    winMessage: 'Wait, you actually beat me? Respect. 🤝',
+    loseMessage: 'Nice try — I win this one! 😎',
+    drawMessage: "We're evenly matched. Draw!",
+    resetLabel: 'Play Again',
+  },
   social: {
     github: 'https://github.com/jiaqian2004',
     linkedin: 'https://www.linkedin.com/in/jia-qian-chee-972675291/',

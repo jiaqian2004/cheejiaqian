@@ -39,7 +39,7 @@ frontend/
 ## 3. Frontend
 
 - Framework/tooling: React 19, TypeScript, Vite 8, ESLint. 3D: three, @react-three/fiber, @react-three/drei.
-- Pages: `/` (Hero, About, Work, Projects, Contact) and `/projects` (all projects). Routing is a small custom History-API router in `src/lib/router.ts` (no react-router). The hosting must serve `index.html` for every path, otherwise opening `/projects` directly returns 404 (on Vercel, `frontend/vercel.json` does this).
+- Pages: `/` (Hero, About, Work, Projects, Contact), `/projects` (all projects) and `/play` (Tic-Tac-Toe vs an unbeatable minimax AI — `src/lib/ticTacToe.ts`). Routing is a small custom History-API router in `src/lib/router.ts` (no react-router). The hosting must serve `index.html` for every path, otherwise opening `/projects` or `/play` directly returns 404 (on Vercel, `frontend/vercel.json` does this).
 - Content lives in `src/content/siteContent.ts`; components read from it instead of hardcoding text. Adding a project = one new entry there (with a unique `slug`).
 - Key paths: `frontend/src/App.tsx`, `frontend/src/main.tsx`, `frontend/src/content/siteContent.ts`
 

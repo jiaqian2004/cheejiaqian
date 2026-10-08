@@ -3,6 +3,7 @@ import Navbar from './components/Navbar'
 import Sidebar from './components/Sidebar'
 import { scrollToHash, usePathname } from './lib/router'
 import HomePage from './pages/HomePage'
+import PlayPage from './pages/PlayPage'
 import ProjectsPage from './pages/ProjectsPage'
 
 function App() {
@@ -18,7 +19,7 @@ function App() {
     <>
       <Navbar />
       <Sidebar />
-      {pathname === '/projects' ? <ProjectsPage /> : <HomePage />}
+      {pathname === '/projects' ? <ProjectsPage /> : pathname === '/play' ? <PlayPage /> : <HomePage />}
     </>
   )
 }

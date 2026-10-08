@@ -1,5 +1,6 @@
 import { siteContent } from '../content/siteContent'
 import { IconGithub, IconLinkedin, IconMail } from './icons'
+import Link from './Link'
 import './Contact.css'
 
 // Decorative characters flanking the contact details.
@@ -32,6 +33,9 @@ export default function Contact() {
           <div className="contact-content">
             <h2>Contact Me</h2>
             <p className="contact-name">{siteContent.name}</p>
+            <Link className="pill-btn contact-beat-me" to="/play">
+              Beat Me →
+            </Link>
             <p className="contact-lead">
               Feel free to reach out — I'm always open to new opportunities and conversations.
             </p>

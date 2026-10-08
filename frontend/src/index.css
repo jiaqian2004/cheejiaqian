@@ -79,6 +79,13 @@ button {
   text-align: center;
 }
 
+/* Centered intro line under a page's .section-title (e.g. /projects, /play). */
+.page-subtitle {
+  margin: -16px 0 56px;
+  text-align: center;
+  font-size: 1.05rem;
+}
+
 .gradient-text {
   background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
   background-clip: text;
@@ -150,5 +157,9 @@ button {
 @media (max-width: 640px) {
   .section-inner {
     padding: 64px 20px;
+  }
+
+  .page-subtitle {
+    margin-bottom: 40px;
   }
 }
