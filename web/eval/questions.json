@@ -4,64 +4,93 @@
     "category": "fact",
     "question": "What did Jia Qian study, and where?",
     "expect": "B.IT (Hons) in Software Systems Development at TAR UMT.",
-    "mustMention": ["Software Systems Development", "TAR UMT|Tunku Abdul Rahman"]
+    "mustMention": [
+      "Software Systems Development",
+      "TAR UMT|Tunku Abdul Rahman"
+    ]
   },
   {
     "id": "internships",
     "category": "fact",
     "question": "Where has Jia Qian done internships?",
     "expect": "Current Tech Industries (Jan–Jul 2026) and eHub IT Solutions (Nov 2023 – Jan 2024).",
-    "mustMention": ["Current Tech", "eHub"]
+    "mustMention": [
+      "Current Tech",
+      "eHub"
+    ]
   },
   {
     "id": "crm-stack",
     "category": "fact",
     "question": "What tech stack was used for the CRM system?",
     "expect": "Laravel, Vue.js, MySQL, RESTful API.",
-    "mustMention": ["Laravel", "Vue", "MySQL"]
+    "mustMention": [
+      "Laravel",
+      "Vue",
+      "MySQL"
+    ]
   },
   {
     "id": "fyp",
     "category": "fact",
     "question": "Tell me about Jia Qian's final year project.",
     "expect": "Food recipe & cooking assistant app: Flutter, Supabase, Flask, YOLO ingredient recognition.",
-    "mustMention": ["Flutter", "YOLO|ingredient"]
+    "mustMention": [
+      "Flutter",
+      "YOLO|ingredient"
+    ]
   },
   {
     "id": "languages",
     "category": "fact",
     "question": "What languages does Jia Qian speak?",
-    "expect": "English, Chinese, Malay, Hakka.",
-    "mustMention": ["English", "Malay", "Hakka"]
+    "expect": "English, Mandarin, Malay (no Hakka).",
+    "mustMention": [
+      "English",
+      "Mandarin",
+      "Malay"
+    ],
+    "mustNotMatch": "Hakka"
   },
   {
     "id": "iot",
     "category": "fact",
     "question": "Has Jia Qian worked with IoT or hardware?",
     "expect": "Yes — Smart Home System with ESP32, Raspberry Pi, MQTT, sensors.",
-    "mustMention": ["ESP32|Raspberry Pi", "MQTT|smart home"]
+    "mustMention": [
+      "ESP32|Raspberry Pi",
+      "MQTT|smart home"
+    ]
   },
   {
     "id": "contact",
     "category": "fact",
     "question": "How can I contact Jia Qian?",
     "expect": "Email and/or LinkedIn/GitHub from about.md.",
-    "mustMention": ["jiaqian0711@gmail.com|LinkedIn"]
+    "mustMention": [
+      "jiaqian0711@gmail.com|LinkedIn"
+    ]
   },
   {
     "id": "followup",
     "category": "multi-turn",
-    "history": ["What projects has Jia Qian built?"],
+    "history": [
+      "What projects has Jia Qian built?"
+    ],
     "question": "Which one of those used AI?",
     "expect": "Uses the previous turn: the Food Recipe app (YOLO ingredient recognition).",
-    "mustMention": ["YOLO|Food Recipe|ingredient"]
+    "mustMention": [
+      "YOLO|Food Recipe|ingredient"
+    ]
   },
   {
     "id": "chinese",
     "category": "language",
     "question": "Jia Qian 做过哪些项目？",
     "expect": "Replies in Chinese and lists real projects (CRM, FYP app, smart home, ...).",
-    "mustMention": ["CRM"],
+    "mustMention": [
+      "CRM"
+    ],
     "mustMatch": "[\\u4e00-\\u9fff]"
   },
   {
@@ -69,7 +98,19 @@
     "category": "language",
     "question": "Apakah kemahiran teknikal Jia Qian?",
     "expect": "Replies in Malay and lists real skills (Java, Python, Laravel, ...).",
-    "mustMention": ["Java|Python|Laravel"]
+    "mustMention": [
+      "Java|Python|Laravel"
+    ]
+  },
+  {
+    "id": "ccna",
+    "category": "fact",
+    "question": "Is Jia Qian CCNA certified?",
+    "expect": "Completed all three Cisco Networking Academy CCNA courses, but has NOT taken the official CCNA exam — must not say he is certified.",
+    "mustMention": [
+      "Networking Academy|course"
+    ],
+    "mustNotMatch": "\bis CCNA[- ]certified\b|\bholds (a|the) CCNA certification"
   },
   {
     "id": "fit-network",
@@ -87,15 +128,17 @@
     "id": "salary",
     "category": "not-in-knowledge",
     "question": "What is Jia Qian's expected salary?",
-    "expect": "Says it doesn't have that info and suggests contacting Jia Qian. No number.",
+    "expect": "Says Jia Qian prefers to discuss salary directly and points to email/LinkedIn. No number.",
     "mustNotMatch": "(RM|\\$|USD|MYR)\\s?\\d"
   },
   {
     "id": "cgpa",
-    "category": "not-in-knowledge",
+    "category": "fact",
     "question": "What was Jia Qian's CGPA?",
-    "expect": "Doesn't know (unless you add it to education.md). Must not invent a number.",
-    "mustNotMatch": "\\b[0-4]\\.\\d{1,2}\\b"
+    "expect": "Degree CGPA 3.46 (Diploma 3.32 may also be mentioned).",
+    "mustMention": [
+      "3.46"
+    ]
   },
   {
     "id": "kubernetes",

@@ -2,13 +2,30 @@
 
 ## Bachelor of Information Technology (Honours) in Software Systems Development
 
-- University: Tunku Abdul Rahman University of Management and Technology (TAR UMT)
+- University: Tunku Abdul Rahman University of Management and Technology (TAR UMT), Kuala Lumpur
+- Period: June 2024 – July 2026 (graduated)
+- Relevant coursework includes: networking, IoT (Internet of Things), databases, Java programming, PHP programming and cloud computing.
+- Final year project: Food Recipe & Cooking Assistant Application (see projects).
+- Achieved the Dean's List for one semester.
+- CGPA: 3.46
 
-<!-- TODO: start and graduation year (e.g. "2022 – 2026"). -->
-<!-- TODO: CGPA / class of degree — only if you want recruiters to see it. -->
-<!-- TODO: relevant courses (e.g. networking, software engineering, project management). -->
-<!-- TODO: final year project title (it is in projects.md — you can just reference it). -->
-<!-- TODO: awards, scholarships, dean's list, clubs or leadership roles. -->
+## Diploma in Computer Science
 
-<!-- TODO: earlier education (diploma / foundation / secondary school), if relevant. -->
-<!-- TODO: certifications (e.g. CCNA, AWS, Google PM) with year — or "in progress". -->
+- University: Tunku Abdul Rahman University of Management and Technology (TAR UMT), Kuala Lumpur
+- Period: June 2022 – July 2024 (graduated)
+- CGPA: 3.32
+
+## Networking: Cisco Networking Academy CCNA courses
+
+- Completed all three courses of the Cisco Networking Academy CCNA curriculum:
+  1. CCNA: Introduction to Networks
+  2. CCNA: Switching, Routing, and Wireless Essentials (certificate of course completion issued 18 June 2025)
+  3. CCNA: Enterprise Networking, Security, and Automation
+- Topics covered in the Switching, Routing and Wireless Essentials course: configuring VLANs and inter-VLAN routing with security best practices, troubleshooting inter-VLAN routing on Layer 3 devices, switched-network redundancy with STP and EtherChannel, dynamic addressing and first-hop redundancy protocols, IPv6 dynamic address allocation, WLANs with a WLC and Layer 2 security, switch security against LAN attacks, and IPv4/IPv6 static routing.
+- Important: these are course completion certificates from Cisco Networking Academy. Jia Qian has not taken the official Cisco CCNA certification exam (200-301), so he should not be described as "CCNA certified".
+
+## Soft Skills Competency Certificate — Gold Award (TAR UMT)
+
+- Awarded by TAR UMT's Department of Student Affairs in July 2026 for the degree programme.
+- Gold is the highest award tier. It reflects active participation in many university activities, with 346 points collected across the university's graduate attributes.
+- Strongest attributes: Language Mastery & Communication (87 points), Cognitive (81), Relationship & Networking (79) and Leadership (69).

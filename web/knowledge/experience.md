@@ -2,22 +2,28 @@
 
 ## IT Intern – Software Development, Current Tech Industries Sdn. Bhd.
 
-- Period: Jan 2026 – Jul 2026
-- Analysed business requirements and delivered technical solutions for an enterprise CRM system.
-- Designed ERDs and relational database schemas.
-- Built full-stack features: backend logic, RESTful APIs, database operations and responsive UI.
-- Conducted software testing and wrote technical documentation.
+- Period: January 2026 – July 2026
+- Technologies: Laravel, Vue.js, MySQL, RESTful API
+- Built the company's enterprise CRM system end to end, covering every module: product, order, commission, settlement, dashboard and sales management.
+- Owned the full lifecycle himself — database design (ERDs and relational schemas), backend and frontend development, RESTful APIs, software testing (test cases and end-to-end testing) and technical documentation.
+- Worked closely with the Product Manager and a technical mentor. Attended weekly requirement meetings with the Product Manager to understand the features the client needed, discussed them together, and translated those business requirements into technical solutions.
 
-<!-- TODO: team size, who you worked with (e.g. reported to a senior developer, worked with sales users). -->
-<!-- TODO: 1–2 concrete achievements or results, if you have them (only real numbers). -->
-<!-- TODO: anything product-related here — gathering requirements from users, prioritising features? -->
+## IT Intern – Software Development, eHub IT Solutions Sdn. Bhd.
 
-## IT Intern – Software Development, eHub IT Solutions Sdn Bhd
+- Period: November 2023 – January 2024
+- Technologies: Python, Flask, Microsoft SQL Server, HTML, CSS, JavaScript
+- Maintained and enhanced POS (point-of-sale) system features for retail and F&B clients, based on their evolving business requirements.
+- Enhanced the web and mobile interfaces to improve usability and support business operations.
+- Implemented automated tax calculation features and supported backend analytics and data processing.
 
-- Period: Nov 2023 – Jan 2024
-- Maintained and enhanced POS system features for retail and F&B clients.
-- Enhanced web and mobile interfaces.
-- Implemented automated tax calculation and backend analytics support.
+# Leadership & Extracurricular Activities
 
-<!-- TODO: tech stack used at eHub. -->
-<!-- TODO: part-time jobs, freelance work or volunteering, if you want them included. -->
+## Crew Leader, Logistics Department — Music Fiesta 6.0 (Music Society, 2025)
+
+- Led a logistics team of more than 10 members for a large-scale campus concert attended by over 10,000 participants.
+- Oversaw floor management, security check setup, queue line coordination and parking arrangements to keep the event orderly and efficient.
+
+## Organising Committee Leader, Stage Management Department — Annual Drama Play (Chinese Language Society, 2023/2024)
+
+- Managed all stage-related arrangements, including setup, coordination and backstage operations.
+- Operated and managed the sound and lighting systems using vMix and Soundplant for live playback and stage effects.

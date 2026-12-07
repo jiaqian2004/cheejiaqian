@@ -4,37 +4,39 @@ All projects are shown on this website's Projects page (/projects).
 
 ## Enterprise Customer Relationship Management (CRM) System
 
-- Type: Web / Enterprise (built during the internship at Current Tech Industries)
+- Type: Web / Enterprise — built during the internship at Current Tech Industries (January – July 2026)
 - Stack: Laravel, Vue.js, MySQL, RESTful API
-- Developed an enterprise CRM system with integrated business modules: product, order, commission, settlement, dashboard and sales management.
-- Designed ERDs and relational database schemas, and implemented full-stack features from requirement analysis through testing and technical documentation.
-
-<!-- TODO: your personal role/contribution, hardest problem you solved. -->
+- Jia Qian built the entire system himself, end to end, working with the company's Product Manager and a technical mentor.
+- Modules (all built by him): product, order, commission, settlement, dashboard and sales management, connected across the business workflows.
+- He handled the whole lifecycle: requirement analysis in weekly meetings with the Product Manager, ERD and relational database design, backend business logic and RESTful APIs, responsive frontend, test cases and end-to-end testing, and technical documentation.
+- The team worked in an Agile way and tracked tasks in ClickUp.
 
 ## Food Recipe & Cooking Assistant Application (Final Year Project)
 
-- Type: Mobile / AI
+- Type: Mobile / AI — individual project, and his degree final year project
 - Stack: Flutter, Supabase, Flask, YOLO, Spoonacular API
 - Cross-platform mobile app with AI-powered ingredient recognition, personalised recipe recommendation, meal planning and grocery management.
-- Integrated Supabase authentication, real-time database services and RESTful APIs.
+- Ingredient recognition: he trained his own YOLO object-detection model on an existing public dataset, extended with extra images that he labelled himself. About 50 ingredient classes reached over 90% accuracy; the remaining classes were around 50%.
+- Implemented Supabase authentication and database services, and a Flask backend integrated with the Spoonacular REST API for personalised recipe recommendations.
+- Hardest part: the YOLO model. He learned it from zero and spent at least a month labelling the extra data and training the model.
 - GitHub: https://github.com/jiaqian2004/Food_Recipe_Cooking_Assistant_App_FYP
 - A video demo is linked on the Projects page.
 
-<!-- TODO: how the YOLO model was trained/used, results, what you learned. -->
-
 ## Smart Home System (IoT)
 
-- Type: IoT / Embedded
-- Stack: Node-RED, C++, Python, MQTT, GPIO, Arduino IDE, sensors, ESP32, Raspberry Pi, Firebase
+- Type: IoT / Embedded — group project with 4 members
+- Stack: C++, Python, Node-RED, MQTT, ESP32, Raspberry Pi, sensors, Firebase
 - IoT smart home system with automated lighting, smart window control, smoke detection, automatic door opening and fingerprint-based door access.
-- Designed to improve home automation, safety, security and convenience through interconnected sensors and smart devices.
+- Jia Qian's part:
+  - Set up the MQTT broker and the network connectivity between the devices.
+  - Built the Node-RED flows.
+  - Owned the automatic window and door open/close module.
+- Firebase was used for data management.
 - A video demo is linked on the Projects page.
-
-<!-- TODO: individual or group project? Your part. Networking details (MQTT broker, Wi-Fi setup, how devices talk). -->
 
 ## Fashion E-Commerce Website – Frontend Design
 
-- Type: Web / Frontend
+- Type: Web / Frontend — individual school assignment (2022, Diploma in Computer Science)
 - Stack: HTML, CSS, JavaScript
 - Fashion e-commerce frontend with product browsing, category navigation, search, wishlist and shopping cart interactions.
 - Focused on a clean, playful and engaging shopping experience through responsive layouts and interactive UI components.
@@ -42,7 +44,7 @@ All projects are shown on this website's Projects page (/projects).
 
 ## C POS System – Console Application
 
-- Type: Desktop / Console
+- Type: Desktop / Console — individual school assignment (2022, Diploma in Computer Science)
 - Stack: C, data structures, file handling
 - Console-based Point-of-Sale system with menu management, sales order processing, transaction handling and user input validation.
 - Implemented functions, arrays, file handling and structured data management.
@@ -50,6 +52,7 @@ All projects are shown on this website's Projects page (/projects).
 
 ## This portfolio website
 
-- Stack: React 19, TypeScript, Vite, three.js (React Three Fiber) for the 3D character, deployed on Vercel.
-- Includes a Tic-Tac-Toe game (/play) against an unbeatable minimax AI.
+- Stack: React 19, TypeScript, Vite, three.js (React Three Fiber), Playwright, Vercel
+- Built and deployed a responsive portfolio with an interactive 3D character, scroll-based animations, a project gallery and a Tic-Tac-Toe game (/play) against an unbeatable minimax AI.
 - Includes this "Ask Jia Qian" chatbot: a Vercel serverless function calling the Claude API (Claude Haiku), with the knowledge base in the system prompt, prompt caching, rate limiting and streaming answers.
+- How it was built: Jia Qian used Claude Code as an AI pair-programmer. He drove the design and the decisions, reviewed and tested the results, and treats the site as a long-term learning project to advance his own skills — it was not simply generated by AI without his involvement.

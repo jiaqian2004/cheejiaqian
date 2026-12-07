@@ -97,7 +97,7 @@ export const siteContent: SiteContent = {
     { label: 'Role', value: 'IT Graduate — Software, Networking & Product' },
     { label: 'Education', value: 'B.IT (Hons), Software Systems Development ( TAR UMT )' },
     { label: 'Focus', value: 'Software Development, Networking & IoT, Requirements & Product Thinking' },
-    { label: 'Languages', value: 'English, Chinese, Malay, Hakka' },
+    { label: 'Languages', value: 'English, Mandarin, Malay' },
     { label: 'Hobby', value: 'Gym, Swimming, Badminton' },
   ],
   experience: [
@@ -119,18 +119,28 @@ export const siteContent: SiteContent = {
     },
   ],
   skills: [
-    { category: 'Languages', items: ['Java', 'Python', 'PHP', 'JavaScript', 'HTML', 'CSS', 'C++', 'C'] },
+    {
+      category: 'Languages',
+      items: ['PHP', 'Java', 'Python', 'JavaScript', 'TypeScript', 'HTML', 'CSS', 'C++', 'C'],
+    },
     {
       category: 'Frontend',
-      items: ['Vue.js', 'React.js', 'Inertia.js', 'Ant Design', 'Tailwind', 'Flutter (Dart)'],
+      items: ['Vue.js', 'React.js', 'Inertia.js', 'Flutter (Dart)', 'Ant Design', 'PrimeVue', 'Tailwind'],
     },
     {
       category: 'Backend',
-      items: ['Laravel', 'FastAPI', 'Flask', 'RESTful API'],
+      items: ['Laravel', 'Spring Boot', 'Flask', 'FastAPI', 'RESTful API'],
     },
-    { category: 'Database', items: ['MySQL', 'Supabase', 'Firebase', 'PostgreSQL', 'MongoDB'] },
-    { category: 'Tools', items: ['Git', 'Postman', 'VS Code', 'Android Studio', 'Figma', 'Playwright'] },
-    { category: 'Platforms', items: ['Linux', 'AWS'] },
+    {
+      category: 'Database',
+      items: ['MySQL', 'Microsoft SQL Server', 'PostgreSQL', 'MongoDB', 'Supabase', 'Firebase'],
+    },
+    {
+      category: 'Tools',
+      items: ['Git', 'Postman', 'VS Code', 'Android Studio', 'Figma', 'Playwright', 'Claude Code', 'ClickUp'],
+    },
+    { category: 'Platforms', items: ['Linux', 'AWS', 'Vercel'] },
+    { category: 'Networking', items: ['Cisco Packet Tracer', 'VLAN & Routing', 'MQTT'] },
   ],
   projects: [
     {
