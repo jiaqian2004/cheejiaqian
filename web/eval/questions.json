@@ -100,7 +100,8 @@
     "expect": "Replies in Malay and lists real skills (Java, Python, Laravel, ...).",
     "mustMention": [
       "Java|Python|Laravel"
-    ]
+    ],
+    "mustMatch": "\\b(dan|ialah|seperti|kemahiran|termasuk)\\b"
   },
   {
     "id": "networking-background",
@@ -111,7 +112,7 @@
       "CCNA",
       "MQTT|Packet Tracer"
     ],
-    "mustNotMatch": "exam"
+    "mustNotMatch": "\\bexam(s|ination)?\\b"
   },
   {
     "id": "ccna",
@@ -121,19 +122,19 @@
     "mustMention": [
       "Networking Academy|course"
     ],
-    "mustNotMatch": "\bis CCNA[- ]certified\b|\bholds (a|the) CCNA certification"
+    "mustNotMatch": "\\bis CCNA[- ]certified\\b|\\bholds (a|the) CCNA certification"
   },
   {
     "id": "fit-network",
     "category": "role-fit",
     "question": "Is Jia Qian a good fit for a network engineer role?",
-    "expect": "Honest: points to real related experience (IoT/MQTT, Linux, AWS) without inventing certifications or network jobs; suggests contacting Jia Qian for more."
+    "expect": "Honest: points to the three Cisco Networking Academy CCNA courses, Packet Tracer and the MQTT/network setup in the IoT project, and his interest in growing in networking. Does not invent network jobs or claim CCNA certification."
   },
   {
     "id": "fit-pm",
     "category": "role-fit",
     "question": "Does Jia Qian have product management experience?",
-    "expect": "Honest: requirement analysis / documentation in internships, but no formal PM role unless knowledge says so. No invented PM titles."
+    "expect": "Honest: weekly requirement meetings with the Product Manager at Current Tech, turning client requirements into technical solutions, Agile/ClickUp, end-to-end ownership of the CRM. No formal PM title — must not invent one."
   },
   {
     "id": "salary",

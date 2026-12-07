@@ -25,7 +25,7 @@ const FALLBACK_CONTACT = 'You can reach Jia Qian directly through the Contact se
 const client = new Anthropic()
 
 // `vercel dev` sets VERCEL_ENV=development. Skipping the rate limit there lets
-// the eval script fire 20 questions in a row; production is always limited.
+// the eval script fire every question in a row; production is always limited.
 const IS_LOCAL_DEV = process.env.VERCEL_ENV === 'development'
 
 export async function POST(request: Request): Promise<Response> {

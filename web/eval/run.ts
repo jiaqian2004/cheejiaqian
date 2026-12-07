@@ -6,7 +6,7 @@
  *   node eval/run.ts
  *   node eval/run.ts http://localhost:3000     ← optional base URL
  *
- * Cost: ~20 Haiku calls ≈ USD 0.01 per run.
+ * Cost: one Haiku call per question (plus history turns) ≈ USD 0.01 per run.
  *
  * Two layers of checking:
  *  1. Automatic heuristics (mustMention / mustMatch / mustNotMatch) catch

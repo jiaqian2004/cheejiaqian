@@ -64,7 +64,7 @@ Never put the key in code or in a `VITE_`-prefixed variable (those are bundled i
 
 ### Evaluating the chatbot
 
-`web/eval/questions.json` holds 20 test questions, including questions whose answers are *not* in the knowledge base (to catch made-up facts) and prompt-injection attempts. With `npx vercel dev` running:
+`web/eval/questions.json` holds 22 test questions, including questions whose answers are *not* in the knowledge base (to catch made-up facts) and prompt-injection attempts. With `npx vercel dev` running:
 
 ```bash
 node eval/run.ts
@@ -102,7 +102,7 @@ docs/                        Screenshots used in this README
 
 Almost everything you see on the site is data in `web/src/content/siteContent.ts`.
 
-- **Add a project:** append an entry to `projects` with a unique `slug`, a `category`, a `stack`, a `description`, an optional `image` and a list of `links` (`demo` or `github`). It appears on `/projects` automatically; the home page shows the first three.
+- **Add a project:** append an entry to `projects` with a unique `slug`, a `category`, a `stack`, a `description`, an optional `image` and a list of `links` (`demo` or `github` with an `href`, or `chat` — a button that opens the chat widget). It appears on `/projects` automatically; the home page shows the first three.
 - **Add or change an image:** put a `.webp` file in `web/public/img/` and reference it as `/img/your-file.webp`. Keep the file name's capitalisation identical to the reference — the dev server and Linux hosts are case-sensitive.
 - **Change the resume:** replace `web/public/resume/cheejiaqian_Resume.pdf`. Keep the file name identical to `RESUME_FILENAME` in `web/src/components/Navbar.tsx`: the name visitors save it as comes from the file name (hosts like Vercel send it in a `Content-Disposition` header, which browsers prefer over the link's `download` attribute).
 
