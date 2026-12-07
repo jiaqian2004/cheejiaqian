@@ -37,7 +37,15 @@ export async function POST(request: Request): Promise<Response> {
   if (typeof messages === 'string') return errorResponse(400, messages)
 
   const question = messages[messages.length - 1].content as string
-  const system = buildSystemPrompt(formatKnowledge(retrieve(question)))
+  let system: Anthropic.TextBlockParam[]
+  try {
+    system = buildSystemPrompt(formatKnowledge(retrieve(question)))
+  } catch (error) {
+    // Our own setup problem (e.g. knowledge files missing): log the details,
+    // show the visitor a friendly message instead of a raw 500.
+    console.error('[chat] could not load knowledge', error)
+    return errorResponse(500, `The chat is taking a break at the moment. ${FALLBACK_CONTACT}`)
+  }
 
   let events: AsyncIterable<Anthropic.RawMessageStreamEvent>
   try {

@@ -1,5 +1,6 @@
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 /** One piece of knowledge the model can read. Today: one whole .md file. */
 export interface KnowledgeChunk {
@@ -7,9 +8,23 @@ export interface KnowledgeChunk {
   text: string
 }
 
-// Vercel runs functions with the project root (web/) as cwd, and
-// vercel.json's `includeFiles` ships knowledge/** next to the function.
-const KNOWLEDGE_DIR = path.join(process.cwd(), 'knowledge')
+// vercel.json's `includeFiles` ships knowledge/** with the function, but the
+// working directory differs between `vercel dev` and production (the project
+// lives in the web/ sub-folder). So look relative to THIS file first
+// (web/api/_lib → web/knowledge), and fall back to cwd-based guesses.
+const here = path.dirname(fileURLToPath(import.meta.url))
+const CANDIDATE_DIRS = [
+  path.join(here, '..', '..', 'knowledge'),
+  path.join(here, '..', 'knowledge'),
+  path.join(process.cwd(), 'knowledge'),
+  path.join(process.cwd(), 'web', 'knowledge'),
+]
+
+function findKnowledgeDir(): string {
+  const dir = CANDIDATE_DIRS.find((candidate) => existsSync(candidate))
+  if (!dir) throw new Error(`knowledge/ folder not found. Looked in: ${CANDIDATE_DIRS.join(', ')}`)
+  return dir
+}
 
 // HTML comments are notes for the human editing the file (TODOs, hints).
 // Stripping them means placeholders never reach the model.
@@ -24,12 +39,13 @@ let cache: KnowledgeChunk[] | null = null
  */
 export function loadKnowledge(): KnowledgeChunk[] {
   if (cache) return cache
-  cache = readdirSync(KNOWLEDGE_DIR)
+  const dir = findKnowledgeDir()
+  cache = readdirSync(dir)
     .filter((file) => file.endsWith('.md'))
     .sort()
     .map((file) => ({
       source: file,
-      text: readFileSync(path.join(KNOWLEDGE_DIR, file), 'utf8').replace(HTML_COMMENT, '').trim(),
+      text: readFileSync(path.join(dir, file), 'utf8').replace(HTML_COMMENT, '').trim(),
     }))
     .filter((chunk) => chunk.text.length > 0)
   return cache
