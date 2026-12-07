@@ -103,10 +103,21 @@
     ]
   },
   {
+    "id": "networking-background",
+    "category": "fact",
+    "question": "What networking background does Jia Qian have?",
+    "expect": "Completed the three Cisco Networking Academy CCNA courses, Packet Tracer, MQTT/network setup in the IoT project. Should NOT bring up the certification exam unprompted.",
+    "mustMention": [
+      "CCNA",
+      "MQTT|Packet Tracer"
+    ],
+    "mustNotMatch": "exam"
+  },
+  {
     "id": "ccna",
     "category": "fact",
     "question": "Is Jia Qian CCNA certified?",
-    "expect": "Completed all three Cisco Networking Academy CCNA courses, but has NOT taken the official CCNA exam — must not say he is certified.",
+    "expect": "Asked directly, so it may say: completed all three Cisco Networking Academy CCNA courses but has not taken the official certification exam. Must not claim he is certified.",
     "mustMention": [
       "Networking Academy|course"
     ],

@@ -17,7 +17,7 @@
 
 ## Networking
 
-- Completed all three Cisco Networking Academy CCNA courses (not the official CCNA exam — see education).
+- Completed all three Cisco Networking Academy CCNA courses (see education).
 - Hands-on with Cisco Packet Tracer.
 - Topics: VLANs and inter-VLAN routing, STP and EtherChannel, first-hop redundancy, IPv4/IPv6 static routing and IPv6 addressing, WLAN configuration with a WLC, switch and Layer 2 security, enterprise networking, security and automation.
 - IoT networking: in the Smart Home System project he set up the MQTT broker and the network connectivity between the devices (ESP32, Raspberry Pi, sensors).
