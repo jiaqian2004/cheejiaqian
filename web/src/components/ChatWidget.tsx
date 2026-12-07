@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { siteContent } from '../content/siteContent'
+import { useVisualViewport } from '../hooks/useVisualViewport'
 import { ChatError, streamChat, type ChatMessage } from '../lib/chatClient'
 import { OPEN_CHAT_EVENT } from '../lib/chatEvents'
 import { MAX_MESSAGE_CHARS, MAX_USER_MESSAGES } from '../lib/chatLimits'
@@ -33,15 +34,21 @@ export default function ChatWidget() {
   const abortRef = useRef<AbortController | null>(null)
   const listRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLTextAreaElement>(null)
+  const panelRef = useRef<HTMLElement>(null)
 
   const busy = status !== 'idle'
   const limitReached = messages.filter((m) => m.role === 'user').length >= MAX_USER_MESSAGES
 
-  // Keep the newest message in view while the answer streams in.
-  useEffect(() => {
+  const scrollToLatest = useCallback(() => {
     const list = listRef.current
     if (list) list.scrollTop = list.scrollHeight
-  }, [messages, status, error])
+  }, [])
+
+  // Keep the newest message in view while the answer streams in.
+  useEffect(scrollToLatest, [messages, status, error, scrollToLatest])
+
+  // Phones: fit the panel to the visible area when the keyboard opens/closes.
+  useVisualViewport(panelRef, open, scrollToLatest)
 
   useEffect(() => {
     if (!open) return
@@ -135,7 +142,7 @@ export default function ChatWidget() {
   }
 
   return (
-    <section className="chat-panel" role="dialog" aria-label={text.title}>
+    <section ref={panelRef} className="chat-panel" role="dialog" aria-label={text.title}>
       <header className="chat-header">
         <img className={`chat-avatar chat-avatar--${status}`} src={AVATARS[status]} alt="" width={48} height={48} />
         <div className="chat-heading">

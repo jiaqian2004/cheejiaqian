@@ -381,10 +381,16 @@
     height: 56px;
   }
 
+  /* --vv-top / --vv-height = the area not covered by the on-screen keyboard
+     (set by useVisualViewport), so the header stays put and the input sits
+     right above the keyboard. */
   .chat-panel {
-    inset: 0;
+    top: var(--vv-top, 0px);
+    right: 0;
+    bottom: auto;
+    left: 0;
     width: 100%;
-    height: 100svh;
+    height: var(--vv-height, 100svh);
     border: none;
     border-radius: 0;
   }
