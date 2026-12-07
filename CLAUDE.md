@@ -72,7 +72,7 @@ web/
 
 ## 5. Status / Caveats
 
-- The site is feature-complete and is being prepared for deployment.
+- The site is live on Vercel (https://cheejiaqian.vercel.app), deployed automatically on every push to `master`. Feature-complete; future updates are optional.
 - Resume, GitHub and LinkedIn links are real; project video demos are Google Drive links whose sharing permission the owner must keep set to "anyone with the link".
 - Do not assume features exist beyond what is present in the code.
 
