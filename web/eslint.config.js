@@ -19,4 +19,11 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  {
+    // Server-side code (Vercel functions) and scripts run on Node, not in the browser.
+    files: ['api/**/*.ts', 'eval/**/*.ts'],
+    languageOptions: {
+      globals: globals.node,
+    },
+  },
 ])

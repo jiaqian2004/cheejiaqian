@@ -48,6 +48,27 @@ export interface PlayContent {
   resetLabel: string
 }
 
+export interface ChatContent {
+  /** Accessible label of the floating button that opens the chat. */
+  launcherLabel: string
+  /** Short text on the pill next to the floating button. */
+  launcherBadge: string
+  title: string
+  subtitle: string
+  /** First bubble shown in a new chat (UI only — never sent to the model). */
+  greeting: string
+  suggestedQuestions: string[]
+  placeholder: string
+  sendLabel: string
+  newChatLabel: string
+  closeLabel: string
+  thinkingLabel: string
+  limitReachedMessage: string
+  /** Shown when the request fails before the server could answer (e.g. offline). */
+  errorMessage: string
+  disclaimer: string
+}
+
 export interface SiteContent {
   name: string
   initials: string
@@ -58,6 +79,7 @@ export interface SiteContent {
   skills: SkillGroup[]
   projects: ProjectEntry[]
   play: PlayContent
+  chat: ChatContent
   social: {
     github: string
     linkedin: string
@@ -201,6 +223,28 @@ export const siteContent: SiteContent = {
     loseMessage: 'Nice try — I win this one! 😎',
     drawMessage: "We're evenly matched. Draw!",
     resetLabel: 'Play Again',
+  },
+  chat: {
+    launcherLabel: 'Ask Jia Qian — open chat',
+    launcherBadge: 'Ask me anything',
+    title: 'Ask Jia Qian',
+    subtitle: 'AI assistant · answers from my resume',
+    greeting:
+      "Hi! 👋 I'm Jia Qian's AI assistant. Ask me about Jia Qian's projects, skills, experience or the roles Jia Qian is looking for.",
+    suggestedQuestions: [
+      'What projects has Jia Qian built?',
+      "What's Jia Qian's tech stack?",
+      'Tell me about the internships',
+      'Which roles is Jia Qian applying for?',
+    ],
+    placeholder: 'Ask a question…',
+    sendLabel: 'Send',
+    newChatLabel: 'New chat',
+    closeLabel: 'Close chat',
+    thinkingLabel: 'Thinking…',
+    limitReachedMessage: "That's the question limit for one chat — start a new chat to keep going.",
+    errorMessage: "I couldn't reach the server. Please check your connection, or contact Jia Qian directly.",
+    disclaimer: 'AI can make mistakes. Please confirm important details with Jia Qian.',
   },
   social: {
     github: 'https://github.com/jiaqian2004',

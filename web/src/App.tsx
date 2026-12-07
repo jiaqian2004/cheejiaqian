@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import ChatWidget from './components/ChatWidget'
 import Navbar from './components/Navbar'
 import Sidebar from './components/Sidebar'
 import { scrollToHash, usePathname } from './lib/router'
@@ -20,6 +21,7 @@ function App() {
       <Navbar />
       <Sidebar />
       {pathname === '/projects' ? <ProjectsPage /> : pathname === '/play' ? <PlayPage /> : <HomePage />}
+      <ChatWidget />
     </>
   )
 }

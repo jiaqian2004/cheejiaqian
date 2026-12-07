@@ -10,7 +10,7 @@ A personal portfolio website built by the user (a software engineer) for two pur
 
 The site is intended to be publicly hosted (not just run locally) once ready.
 
-The whole site lives in `frontend/` — a React + TypeScript SPA built with Vite.
+The whole site lives in `web/` — a React + TypeScript SPA built with Vite, plus one Vercel serverless function (`web/api/chat.ts`) for the "Ask Jia Qian" chatbot. The folder was renamed from `frontend/` because it holds both; the Vercel project's Root Directory must be `web`.
 
 ## 2. Repository Structure
 
@@ -19,7 +19,13 @@ CLAUDE.md
 LICENSE                 - All Rights Reserved: viewable, but no permission to copy/reuse code or content
 README.md               - public-facing overview (features, run, deploy); keep it accurate
 docs/                   - screenshots used by README.md
-frontend/
+web/
+  api/chat.ts           - POST /api/chat: Claude API call (server-side only; key in env ANTHROPIC_API_KEY)
+  api/_lib/             - knowledge.ts (load + retrieve(), the RAG swap point), prompt.ts (system prompt/guardrails), rateLimit.ts
+  knowledge/*.md        - the chatbot's ONLY source of facts; <!-- comments --> are stripped (use them for TODOs)
+  eval/                 - questions.json (20 cases) + run.ts (`node eval/run.ts` against `npx vercel dev`)
+  vercel.json           - SPA rewrite (excludes /api/), ships knowledge/ with the function
+  tsconfig.api.json     - type-checks api/ and eval/ (Node ESM: relative imports end in .js)
   index.html            - page title ("jiaqian") + favicon links
   public/               - static files served as-is, at the site root
     img/                - images (WebP; see Conventions)
@@ -31,7 +37,7 @@ frontend/
     pages/              - HomePage (all home sections), ProjectsPage (/projects)
     components/         - one folder-less component per file (+ its .css)
     content/siteContent.ts  - ALL site text/data (typed); edit content here
-    hooks/, lib/        - useTimelineScroll, and the small router (lib/router.ts)
+    hooks/, lib/        - useTimelineScroll, the small router (lib/router.ts), chatClient.ts, chatLimits.ts (shared by browser + api)
     three/              - React Three Fiber scene (Hero 3D character)
     index.css           - design-token CSS variables + shared classes
 ```
@@ -39,9 +45,16 @@ frontend/
 ## 3. Frontend
 
 - Framework/tooling: React 19, TypeScript, Vite 8, ESLint. 3D: three, @react-three/fiber, @react-three/drei.
-- Pages: `/` (Hero, About, Work, Projects, Contact), `/projects` (all projects) and `/play` (Tic-Tac-Toe vs an unbeatable minimax AI — `src/lib/ticTacToe.ts`). Routing is a small custom History-API router in `src/lib/router.ts` (no react-router). The hosting must serve `index.html` for every path, otherwise opening `/projects` or `/play` directly returns 404 (on Vercel, `frontend/vercel.json` does this).
+- Pages: `/` (Hero, About, Work, Projects, Contact), `/projects` (all projects) and `/play` (Tic-Tac-Toe vs an unbeatable minimax AI — `src/lib/ticTacToe.ts`). Routing is a small custom History-API router in `src/lib/router.ts` (no react-router). The hosting must serve `index.html` for every path, otherwise opening `/projects` or `/play` directly returns 404 (on Vercel, `web/vercel.json` does this).
 - Content lives in `src/content/siteContent.ts`; components read from it instead of hardcoding text. Adding a project = one new entry there (with a unique `slug`).
-- Key paths: `frontend/src/App.tsx`, `frontend/src/main.tsx`, `frontend/src/content/siteContent.ts`
+- Key paths: `web/src/App.tsx`, `web/src/main.tsx`, `web/src/content/siteContent.ts`
+
+## 3b. Chatbot ("Ask Jia Qian")
+
+- Model `claude-haiku-5-5`, `effort: low`, `max_tokens` 600 — chosen for the USD 5 budget. Full-context approach: all knowledge goes in the system prompt with a `cache_control` breakpoint; keep that prefix byte-identical (sorted files, nothing per-request in `system`). Planned upgrade: RAG by changing only `retrieve()` in `api/_lib/knowledge.ts` (put retrieved chunks in the user message, not `system`).
+- Cost guards: per-IP in-memory rate limit (10/min, 40/day; skipped under `vercel dev`), 500-char messages, last 6 messages sent, Console spend limit as the hard backstop.
+- UI: `ChatWidget` (mounted in App.tsx on every page, bottom-right), avatar per state: `/img/chat-idle.webp`, `chat-thinking.webp` (waiting), `chat-typing.webp` (streaming). Assistant text is rendered by `ChatText` (no `dangerouslySetInnerHTML`). Widget text lives in `siteContent.chat`.
+- Never invent facts in `knowledge/`; the user fills the TODOs.
 
 ## 4. Conventions / Notes
 

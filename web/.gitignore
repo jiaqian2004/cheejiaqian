@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Eval run outputs (model answers, regenerated on every run)
+eval/results/
