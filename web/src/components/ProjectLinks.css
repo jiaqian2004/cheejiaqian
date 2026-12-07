@@ -6,3 +6,9 @@
   margin-top: auto;
   padding-top: 24px;
 }
+
+/* "Try it" is a <button> (it opens the chat), styled like the link pills. */
+.project-links button.pill-btn {
+  cursor: pointer;
+  line-height: inherit;
+}

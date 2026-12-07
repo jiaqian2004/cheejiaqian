@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { siteContent } from '../content/siteContent'
 import { ChatError, streamChat, type ChatMessage } from '../lib/chatClient'
+import { OPEN_CHAT_EVENT } from '../lib/chatEvents'
 import { MAX_MESSAGE_CHARS, MAX_USER_MESSAGES } from '../lib/chatLimits'
 import ChatText from './ChatText'
 import { IconClose, IconRefresh, IconSend } from './icons'
@@ -49,6 +50,13 @@ export default function ChatWidget() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
+
+  // Other parts of the site can open the chat (see lib/chatEvents.ts).
+  useEffect(() => {
+    const onOpen = () => setOpen(true)
+    window.addEventListener(OPEN_CHAT_EVENT, onOpen)
+    return () => window.removeEventListener(OPEN_CHAT_EVENT, onOpen)
+  }, [])
 
   // Stop a running request if the widget unmounts.
   useEffect(() => () => abortRef.current?.abort(), [])

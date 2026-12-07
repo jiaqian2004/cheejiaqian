@@ -11,11 +11,10 @@ export interface SkillGroup {
   items: string[]
 }
 
-export interface ProjectLink {
-  label: string
-  href: string
-  kind: 'demo' | 'github'
-}
+/** An external link (video demo, GitHub), or `chat`: a button that opens the chat widget. */
+export type ProjectLink =
+  | { kind: 'demo' | 'github'; label: string; href: string }
+  | { kind: 'chat'; label: string }
 
 export interface ProjectEntry {
   /** Stable URL-safe id; used as the anchor on the /projects page. */
@@ -152,6 +151,19 @@ export const siteContent: SiteContent = {
         'Developed an enterprise CRM system with integrated business modules product, order, commission, settlement, dashboard, and sales management. Designed ERDs and relational database schemas, and implemented full-stack features from requirement analysis through testing and technical documentation.',
       image: '/img/crmSystem.webp',
       links: [],
+    },
+    {
+      slug: 'ai-chatbot',
+      title: '"Ask Jia Qian" AI Chatbot',
+      category: 'AI / LLM',
+      stack: ['Claude API', 'TypeScript', 'React', 'Vercel Serverless', 'Prompt Caching'],
+      description:
+        'An AI assistant on this site that answers recruiters’ questions about me, streaming each answer as it is written. A serverless function calls the Claude API with my knowledge base as its only source of facts, with guardrails against made-up answers and prompt injection, prompt caching, rate limiting and a 22-question evaluation set to test accuracy.',
+      image: '/img/ai-chatbot.webp',
+      links: [
+        { label: 'Try it', kind: 'chat' },
+        { label: 'GitHub', href: 'https://github.com/jiaqian2004/cheejiaqian', kind: 'github' },
+      ],
     },
     {
       slug: 'food-recipe-app',
