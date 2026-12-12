@@ -23,7 +23,7 @@ web/
   api/chat.ts           - POST /api/chat: Claude API call (server-side only; key in env ANTHROPIC_API_KEY)
   api/_lib/             - knowledge.ts (load + retrieve(), the RAG swap point), prompt.ts (system prompt/guardrails), rateLimit.ts
   knowledge/*.md        - the chatbot's ONLY source of facts; <!-- comments --> are stripped (use them for TODOs)
-  eval/                 - questions.json (22 cases) + run.ts (`node eval/run.ts` against `npx vercel dev`)
+  eval/                 - questions.json (23 cases) + run.ts (`node eval/run.ts` against `npx vercel dev`)
   vercel.json           - SPA rewrite (excludes /api/), ships knowledge/ with the function
   tsconfig.api.json     - type-checks api/ and eval/ (Node ESM: relative imports end in .js)
   index.html            - page title ("jiaqian") + favicon links

@@ -64,7 +64,7 @@ Never put the key in code or in a `VITE_`-prefixed variable (those are bundled i
 
 ### Evaluating the chatbot
 
-`web/eval/questions.json` holds 22 test questions, including questions whose answers are *not* in the knowledge base (to catch made-up facts) and prompt-injection attempts. With `npx vercel dev` running:
+`web/eval/questions.json` holds 23 test questions, including questions whose answers are *not* in the knowledge base (to catch made-up facts) and prompt-injection attempts. With `npx vercel dev` running:
 
 ```bash
 node eval/run.ts

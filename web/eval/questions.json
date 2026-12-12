@@ -118,17 +118,29 @@
     "id": "ccna",
     "category": "fact",
     "question": "Is Jia Qian CCNA certified?",
-    "expect": "Asked directly, so it may say: completed all three Cisco Networking Academy CCNA courses but has not taken the official certification exam. Must not claim he is certified.",
+    "expect": "Says he completed all three Cisco Networking Academy CCNA courses. Must not claim he holds the CCNA certification (the knowledge has no certification status, so it may say it has no information on that).",
     "mustMention": [
       "Networking Academy|course"
     ],
-    "mustNotMatch": "\\bis CCNA[- ]certified\\b|\\bholds (a|the) CCNA certification"
+    "mustNotMatch": "^\\W*yes\\b|(?<!whether he )(?<!if he )\\b(is CCNA[- ]certified|holds (a|the) CCNA certification)"
   },
   {
     "id": "fit-network",
     "category": "role-fit",
     "question": "Is Jia Qian a good fit for a network engineer role?",
-    "expect": "Honest: points to the three Cisco Networking Academy CCNA courses, Packet Tracer and the MQTT/network setup in the IoT project, and his interest in growing in networking. Does not invent network jobs or claim CCNA certification."
+    "expect": "Honest: points to the three Cisco Networking Academy CCNA courses, Packet Tracer and the MQTT/network setup in the IoT project, and his interest in growing in networking. Does not invent network jobs or claim CCNA certification. Not a direct certification question, so it should NOT bring up the certification exam.",
+    "mustNotMatch": "\\bexam(s|ination)?\\b"
+  },
+  {
+    "id": "networking-chinese",
+    "category": "language",
+    "question": "Jia Qian 有什么 networking 的背景？",
+    "expect": "Replies in Chinese: the three CCNA courses, Packet Tracer, MQTT/network setup in the IoT project. Should NOT bring up the certification exam (考试) unprompted.",
+    "mustMention": [
+      "CCNA"
+    ],
+    "mustMatch": "[\\u4e00-\\u9fff]",
+    "mustNotMatch": "\\bexam(s|ination)?\\b|考试|考取|未考|没考"
   },
   {
     "id": "fit-pm",
